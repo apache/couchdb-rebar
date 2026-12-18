@@ -107,7 +107,11 @@ get_arch() ->
     otp_release() ++ "-" ++ get_system_arch(Arch) ++ "-" ++ Words.
 
 get_system_arch(Arch) when Arch =:= false; Arch =:= "" ->
-    erlang:system_info(system_architecture);
+    case os:type() of
+        %% OTP 28 reports <cpu>-pc-windows, arch regexes expect win32
+        {win32, _} -> "win32";
+        _ -> erlang:system_info(system_architecture)
+    end;
 get_system_arch(Arch) ->
     Arch.
 

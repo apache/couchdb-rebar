@@ -32,6 +32,9 @@
 
 -include_lib("eunit/include/eunit.hrl").
 
+is_arch_win32_test() ->
+    ?assertEqual(os:type() =:= {win32, nt}, rebar_utils:is_arch("win32")).
+
 expand_env_variable_test_() ->
     [{"Ensure that variable expansion handles nonwhitespace",
       fun() ->
